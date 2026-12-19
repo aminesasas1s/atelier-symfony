@@ -8,6 +8,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Service\ClotureIntervention;
+use Symfony\Component\Security\Http\Attribute\IsCsrfTokenValid;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class InterventionController extends AbstractController
 {
@@ -34,5 +37,14 @@ class InterventionController extends AbstractController
         throw $this->createNotFoundException('Intervention introuvable');
     }
     return $this->render('intervention/show.html.twig', ['intervention' => $intervention,]);
+}
+#[Route('/interventions/{id}/cloture', name: 'interventions_cloturer', requirements: ['id' => '\d+'], methods: ['POST'])]
+#[IsCsrfTokenValid('cloturer')]
+#[IsGranted('INTERVENTION_CLOTURER', subject: 'intervention')]
+public function cloturer(Intervention $intervention, ClotureIntervention $cloture): Response
+{
+    $cloture->cloturer($intervention);
+
+    return $this->redirectToRoute('interventions_show', ['id' => $intervention->getId()]);
 }
 }

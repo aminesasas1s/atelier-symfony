@@ -30,3 +30,9 @@
     Retour aux interventions
 </a>
 {% endblock %}
+{% if is_granted('INTERVENTION_CLOTURER', intervention) %}
+    <form method="post" action="{{ path('interventions_cloturer', {id: intervention.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('cloturer') }}">
+        <button type="submit">Clôturer l'intervention</button>
+    </form>
+{% endif %}
