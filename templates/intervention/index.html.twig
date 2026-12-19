@@ -3,42 +3,21 @@
 {% block body %}
 <h1>Interventions ouvertes</h1>
 <form method="GET" action="{{ path('interventions_index') }}">
-    <input
-        type="text"
-        name="q"
-        value="{{ mot }}"
-        placeholder="Rechercher une intervention"
-    >
+    <label for="q">Rechercher une panne</label>
+    <input type="text" id="q" name="q" value="{{ q }}">
+    <br><br>
     <button type="submit">Rechercher</button>
 </form>
-<table>
-    <thead>
-        <tr>
-            <th>Machine</th>
-            <th>Description</th>
-            <th>Statut</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for intervention in interventions %}
-            <tr>
-                <td>
-                    <a href="{{ path('interventions_show', {
-                        id: intervention.id
-                    }) }}">
-                        {{ intervention.machine.serie }}
-                    </a>
-                </td>
-                <td>{{ intervention.description }}</td>
-                <td>{{ intervention.statut }}</td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="3">
-                    Aucune intervention ouverte.
-                </td>
-            </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<ul>
+    {% for intervention in interventions %}
+        <li>
+            <a href="{{ path('interventions_show', {id: intervention.id}) }}">
+                {{ intervention.machine.serie }}
+            </a>
+            : {{ intervention.description }} ({{ intervention.statut }})
+        </li>
+    {% else %}
+        <li>Aucune intervention ouverte.</li>
+    {% endfor %}
+</ul>
 {% endblock %}

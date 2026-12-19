@@ -45,6 +45,11 @@ class Intervention
         return $this->id;
     }
 
+    public function getDate(): \DateTimeImmutable
+    {
+        return $this->date;
+    }
+
     public function getDescription(): ?string
     {
         return $this->description;

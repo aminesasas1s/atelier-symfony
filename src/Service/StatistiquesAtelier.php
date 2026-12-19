@@ -12,11 +12,11 @@ class StatistiquesAtelier
 
     public function interventionsOuvertes(): int
     {
-        return $this->interventions->compterOuvertes();
+        return $this->interventions->countOuvertes();
     }
 
     public function piecesJamaisUtilisees(): int
     {
-        return $this->pieces->compterJamaisUtilisees();
+        return $this->pieces->countJamaisUtilisees();
     }
 }

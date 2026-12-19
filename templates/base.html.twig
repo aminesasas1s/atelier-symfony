@@ -4,67 +4,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Atelier Solidaire{% endblock %}</title>
-
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f6f9;
+            font-size: 15px;
+            line-height: 1.5;
             color: #222;
+            margin: 0;
+            background: #f4f6f8;
+        }
+
+        .page-shell {
+            max-width: 700px;
+            margin: 32px auto;
+            padding: 24px;
+            box-sizing: border-box;
+            background: #fff;
+            border: 1px solid #ddd;
         }
 
         header {
-            background: #183153;
-            color: white;
-            padding: 18px 30px;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-            margin-right: 18px;
-        }
-
-        header a:hover {
-            text-decoration: underline;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #ddd;
         }
 
         nav {
-            margin-top: 15px;
+            margin-top: 8px;
         }
 
-        main {
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 8px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
-
-        th {
-            background: #e9eef5;
+        nav a + a {
+            margin-left: 12px;
         }
 
         a {
             color: #1769aa;
+        }
+
+        h1 {
+            margin: 20px 0 16px;
+            font-size: 24px;
+        }
+
+        input, button {
+            font: inherit;
+        }
+
+        input {
+            padding: 5px;
+            border: 1px solid #aaa;
+            border-radius: 3px;
+        }
+
+        button {
+            margin-top: 6px;
+            padding: 5px 12px;
+            border: 0;
+            border-radius: 3px;
+            color: #fff;
+            background: #183153;
+            cursor: pointer;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 740px) {
+            .page-shell {
+                margin: 12px;
+                padding: 16px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+<div class="page-shell">
 <header>
     <a href="{{ path('interventions_index') }}"><strong>Atelier Solidaire</strong></a>
 
@@ -79,13 +95,14 @@
         <a href="{{ path('interventions_index') }}">Interventions</a>
         <a href="{{ path('machines_index') }}">Machines</a>
         <a href="{{ path('personnes_index') }}">Personnes</a>
-        <a href="/pieces">Pièces</a>
+        <a href="{{ path('pieces_index') }}">Pièces</a>
         <a href="{{ path('atelier') }}">Atelier</a>
     </nav>
 </header>
 <main>
     {% block body %}{% endblock %}
 </main>
+</div>
 
 </body>
 </html>

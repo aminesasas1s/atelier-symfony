@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Le catalogue des pièces{% endblock %}
+
+{% block body %}
+    <h1>Le catalogue des pièces</h1>
+
+    <p>Pièces jamais utilisées : {{ jamaisUtilisees }}</p>
+
+    <ul>
+        {% for piece in pieces %}
+            <li>
+                <a href="{{ path('pieces_show', {id: piece.id}) }}">{{ piece.nom }}</a>
+                : {{ piece.interventions|length }} intervention(s)
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

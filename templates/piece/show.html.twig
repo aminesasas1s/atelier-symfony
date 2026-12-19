@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détail de la pièce{% endblock %}
+{% block body %}
+<div class="container mt-5">
+    <h1>{{ piece.nom }}</h1>
+    <h2 class="mt-4">Interventions utilisant cette pièce</h2>
+    {% if piece.interventions is empty %}
+        <p>Cette pièce n'a été utilisée dans aucune intervention.</p>
+    {% else %}
+        <ul class="list-group">
+            {% for intervention in piece.interventions %}
+                <li class="list-group-item">
+                    <strong>
+                        <a href="{{ path('interventions_show', {id: intervention.id}) }}">
+                            {{ intervention.description }}
+                        </a>
+                    </strong>
+                    <p>
+                        Machine :
+                        <a href="{{ path('machines_show', {id: intervention.machine.id}) }}">
+                            {{ intervention.machine.serie }}
+                        </a>
+                    </p>
+                    <p>
+                        Statut : {{ intervention.statut }}
+                    </p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <a href="{{ path('pieces_index') }}" class="btn btn-secondary mt-3">
+        Retour au catalogue
+    </a>
+</div>
+{% endblock %}

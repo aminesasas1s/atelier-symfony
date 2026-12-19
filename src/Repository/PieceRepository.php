@@ -24,6 +24,31 @@ public function countJamaisUtilisees(): int
         ->getQuery()
         ->getSingleScalarResult();
 }
+public function findAvecInterventions(): array
+{
+    return $this->createQueryBuilder('p')
+        ->leftJoin('p.interventions', 'i')->addSelect('i')
+        ->orderBy('p.nom', 'ASC')
+        ->getQuery()
+        ->getResult();
+}
+
+/**
+ * Récupère une pièce, ses interventions et leurs machines
+ * dans une seule requête SQL.
+ */
+public function findOneWithInterventionsAndMachines(int $id): ?\App\Entity\Piece
+{
+    return $this->createQueryBuilder('p')
+        ->leftJoin('p.interventions', 'i')
+        ->addSelect('i')
+        ->leftJoin('i.machine', 'm')
+        ->addSelect('m')
+        ->andWhere('p.id = :id')
+        ->setParameter('id', $id)
+        ->getQuery()
+        ->getOneOrNullResult();
+}
 
 
 //    /**
