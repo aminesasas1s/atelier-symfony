@@ -2,26 +2,96 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Atelier Solidaire{% endblock %}</title>
+
     <style>
-        body { font-family: sans-serif; max-width: 700px; margin: 1rem auto; }
-        header { border-bottom: 1px solid #ccc; margin-bottom: 1rem; }
-        h1 { color: #17375e; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #183153;
+            color: white;
+            padding: 18px 30px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 18px;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #e9eef5;
+        }
+
+        a {
+            color: #1769aa;
+        }
     </style>
 </head>
+
 <body>
+
 <header>
-    <a href="/interventions">Atelier Solidaire</a>
-{# Se connecter / Connecté: غادي يتزادو f partie 8 #}
-<nav>
-<a href="/interventions">Interventions</a>
-<a href="/machines">Machines</a>
-<a href="/personnes">Personnes</a>
-<a href="/pieces">Pièces</a>
-<a href="/atelier">Atelier</a>
-</nav>
+    <a href="/interventions">
+        <strong>Atelier Solidaire</strong>
+    </a>
+
+    <nav>
+        <a href="/interventions">Interventions</a>
+        <a href="/machines">Machines</a>
+        <a href="/personnes">Personnes</a>
+        <a href="/pieces">Pièces</a>
+        <a href="/atelier">Atelier</a>
+    </nav>
+
+    <div style="margin-top: 15px;">
+        {% if app.user %}
+            Connecté : {{ app.user.userIdentifier }}
+            |
+            <a href="/deconnexion">Se déconnecter</a>
+        {% else %}
+            <a href="/connexion">Se connecter</a>
+        {% endif %}
+    </div>
 </header>
 
-{% block body %}{% endblock %}
+<main>
+    {% block body %}{% endblock %}
+</main>
+
 </body>
 </html>

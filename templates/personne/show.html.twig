@@ -1,18 +1,46 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Détails de la personne{% endblock %}
+
 {% block body %}
-    <h1>{{ personne.nom }}</h1>
-    <p>Téléphone : {{ personne.telephone }}</p>
+
+    <h1>Détails de la personne</h1>
+
+    <p><strong>Nom :</strong> {{ personne.nom }}</p>
+    <p><strong>Téléphone :</strong> {{ personne.telephone }}</p>
+
+    <h2>Ses machines</h2>
 
     {% for machine in personne.machines %}
-        <h2>
-            <a href="{{ path('machines_show', {id: machine.id}) }}">{{ machine.serie }}</a>
-            ({{ machine.marque }})
-        </h2>
-        <ul>
-            {% for intervention in machine.interventions %}
-                <li>{{ intervention.description }} ({{ intervention.statut }})</li>
-            {% endfor %}
-        </ul>
+
+        <section>
+            <h3>
+                <a href="{{ path('machines_show', {id: machine.id}) }}">
+                    {{ machine.serie }} — {{ machine.marque }}
+                </a>
+            </h3>
+
+            <h4>Interventions</h4>
+
+            <ul>
+                {% for intervention in machine.interventions %}
+                    <li>
+                        {{ intervention.description }}
+                        — {{ intervention.statut }}
+                        — {{ intervention.dateDepot|date('d/m/Y H:i') }}
+                    </li>
+                {% else %}
+                    <li>Aucune intervention.</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+    {% else %}
+        <p>Cette personne ne possède aucune machine.</p>
     {% endfor %}
+
+    <p>
+        <a href="{{ path('personnes_index') }}">Retour à la liste</a>
+    </p>
+
 {% endblock %}

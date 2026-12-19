@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+{% block title %}Détail intervention{% endblock %}
+{% block body %}
+<h1>Détail de l'intervention</h1>
+<p>
+    <strong>Machine :</strong>
+    {{ intervention.machine.serie }}
+</p>
+<p>
+    <strong>Description :</strong>
+    {{ intervention.description }}
+</p>
+<p>
+    <strong>Date de dépôt :</strong>
+    {{ intervention.dateDepot|date('d/m/Y H:i') }}
+</p>
+<p>
+    <strong>Statut :</strong>
+    {{ intervention.statut }}
+</p>
+<h2>Pièces utilisées</h2>
+<ul>
+    {% for piece in intervention.pieces %}
+        <li>{{ piece.nom }}</li>
+    {% else %}
+        <li>Aucune pièce utilisée.</li>
+    {% endfor %}
+</ul>
+<a href="{{ path('interventions_index') }}">
+    Retour aux interventions
+</a>
+{% endblock %}

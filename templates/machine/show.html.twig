@@ -1,21 +1,51 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Détails de la machine{% endblock %}
+
 {% block body %}
-    <h1>Machine {{ machine.serie }}</h1>
+
+    <h1>Détails de la machine</h1>
+
+    <p><strong>Série :</strong> {{ machine.serie }}</p>
+    <p><strong>Marque :</strong> {{ machine.marque }}</p>
+
     <p>
-        {{ machine.marque }}, confiée par
-        <a href="{{ path('personnes_show', {id: machine.personne.id}) }}">{{ machine.personne.nom }}</a>.
+        <strong>Propriétaire :</strong>
+        <a href="{{ path('personnes_show', {id: machine.personne.id}) }}">
+            {{ machine.personne.nom }}
+        </a>
     </p>
 
-    <h2>Interventions</h2>
-    <ul>
-        {% for intervention in machine.interventions %}
-            <li>
-                {{ intervention.description }} ({{ intervention.statut }}),
-                déposée le {{ intervention.dateDepot|date('d/m/Y') }}
-            </li>
-        {% endfor %}
-    </ul>
+    <h2>Historique des interventions</h2>
 
-    <a href="{{ path('machines_index') }}">Toutes les machines</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Statut</th>
+                <th>Date de dépôt</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for intervention in machine.interventions %}
+                <tr>
+                    <td>{{ intervention.description }}</td>
+                    <td>{{ intervention.statut }}</td>
+                    <td>
+                        {{ intervention.dateDepot|date('d/m/Y H:i') }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">Aucune intervention.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        <a href="{{ path('machines_index') }}">Retour à la liste</a>
+    </p>
+
 {% endblock %}

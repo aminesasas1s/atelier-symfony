@@ -1,14 +1,41 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Liste des machines{% endblock %}
+
 {% block body %}
-    <h1>Les machines de l'atelier</h1>
-    <ul>
-        {% for machine in machines %}
-            <li>
-                <a href="{{ path('machines_show', {id: machine.id}) }}">{{ machine.serie }}</a>,
-                {{ machine.marque }}, confiée par {{ machine.personne.nom }} :
-                {{ machine.interventions|length }} intervention(s)
-            </li>
-        {% endfor %}
-    </ul>
+
+    <h1>Liste des machines</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Série</th>
+                <th>Marque</th>
+                <th>Propriétaire</th>
+                <th>Nombre d'interventions</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for machine in machines %}
+                <tr>
+                    <td>{{ machine.serie }}</td>
+                    <td>{{ machine.marque }}</td>
+                    <td>{{ machine.personne.nom }}</td>
+                    <td>{{ machine.interventions|length }}</td>
+                    <td>
+                        <a href="{{ path('machines_show', {id: machine.id}) }}">
+                            Voir détails
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucune machine trouvée.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
 {% endblock %}
