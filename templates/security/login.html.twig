@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+    <h1>Connexion</h1>
+
+    <form method="post">
+        <p>
+            <label for="username">Adresse e-mail</label>
+            <input type="email" id="username" name="_username" value="{{ last_username }}" required autofocus>
+        </p>
+        <p>
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="_password" required>
+        </p>
+
+        {% if error %}
+            <p style="color: #b03030;">Adresse ou mot de passe incorrect.</p>
+        {% endif %}
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <button type="submit">Se connecter</button>
+    </form>
+{% endblock %}
