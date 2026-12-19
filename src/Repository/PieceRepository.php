@@ -16,6 +16,16 @@ class PieceRepository extends ServiceEntityRepository
         parent::__construct($registry, Piece::class);
     }
 
+public function countJamaisUtilisees(): int
+{
+    return (int) $this->createQueryBuilder('p')
+        ->select('COUNT(p.id)')
+        ->andWhere('p.interventions IS EMPTY')
+        ->getQuery()
+        ->getSingleScalarResult();
+}
+
+
 //    /**
 //     * @return Piece[] Returns an array of Piece objects
 //     */
